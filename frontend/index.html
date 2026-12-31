@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <meta name="description" content="用本地 PyTorch 模型识别六类卫星图像，查看前三个预测和耗时。">
+  <title>地表图鉴 · 卫星图像分类</title>
+  <link rel="stylesheet" href="/assets/style.css">
+  <script defer src="/assets/script.js"></script>
+</head>
+<body>
+<a class="skip" href="#workspace">跳到图像识别</a>
+<header>
+  <div class="wrap head">
+    <span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>
+    <strong>地表图鉴</strong><span class="sub">卫星图像分类</span>
+    <span id="health" role="status">连接中</span>
+    <button id="help" aria-haspopup="dialog">使用说明</button>
+  </div>
+</header>
+<main class="wrap" id="workspace" data-enter>
+  <div class="intro">
+    <h1>识别地表类型</h1>
+    <p id="model">正在读取本地模型…</p>
+  </div>
+  <div class="bench">
+    <section class="source" aria-label="待识别图像">
+      <button id="drop" type="button" aria-label="点击或拖入一张卫星图像">
+        <span class="frame"><img id="preview" alt="待识别的卫星图块" hidden><span id="empty">点此选择图片</span></span>
+        <span class="tag" id="dimensions"></span>
+        <span class="hint">拖放或点击换图</span>
+      </button>
+      <div class="filebar">
+        <span><b id="filename">尚未选择图片</b><small id="size">JPG、PNG、WebP，最大 10 MB</small></span>
+        <button id="select">上传图片</button>
+        <input id="file" type="file" accept=".jpg,.jpeg,.png,.webp" hidden>
+      </div>
+    </section>
+    <section class="result" aria-labelledby="resultTitle">
+      <div class="line"><h2 id="resultTitle">识别结果</h2><span id="time">本地推理</span></div>
+      <div aria-live="polite" id="answer">
+        <div class="line mainline"><strong id="winner">等待选图</strong><b id="score"></b></div>
+        <p id="note">从下方选择图块，或上传自己的卫星图。</p>
+        <ol id="rank" aria-label="概率最高的三个类别"></ol>
+      </div>
+      <p id="error" role="alert" hidden></p>
+      <button id="predict" disabled>开始识别</button>
+    </section>
+  </div>
+  <section class="samples" aria-labelledby="samplesTitle">
+    <div class="line"><h2 id="samplesTitle">换张图试试</h2><span>独立留出的演示图，未参与训练和测试</span></div>
+    <div id="examples"></div>
+  </section>
+  <footer>影像来自 EuroSAT 与 Copernicus Sentinel-2。仅识别六类场景，其他内容也会得到分类分数，请核对原图。</footer>
+</main>
+<dialog id="guide">
+  <h2>怎样看结果</h2>
+  <p>选择一张接近正方形的 RGB 卫星图，主体尽量占满画面。支持 JPG、PNG 和静态 WebP，最大 10 MB、1600 万像素。</p>
+  <p>点击“开始识别”，本机模型会给出最可能的三类。分数越接近，越值得回看原图。置信度不能保证判断正确。</p>
+  <p id="scope"></p>
+  <p>图片只在本机内存中处理。耗时包括解码、预处理和预测，不含网页传输。</p>
+  <form method="dialog"><button>知道了</button></form>
+</dialog>
+</body></html>
