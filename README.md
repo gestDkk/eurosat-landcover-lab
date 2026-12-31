@@ -4,12 +4,21 @@
 
 输入一张 RGB 卫星图，TerraCNN 给出一年生作物、森林、工业区、住宅区、河流、海洋与湖泊六类中的前三名。模型在本机运行。适用于图块初筛，不能定位物体或识别任意照片。
 
-## 先选一种启动方式
+## Windows 双击演示，无需训练
 
-- **拿到课程压缩包**。先完整解压到本地。已附 4,836 张图的离线子集、三组原始日志和模型，安装好依赖后直接启动，无须重新训练。
-- **从 GitHub 克隆**。仓库提供源码和复现方法。首次下载原始数据需联网，运行下方的数据准备和训练命令生成模型。
+1. 在 64 位 Windows 安装 **Python 3.11（64 位）**。已安装的电脑可跳过。
+2. [直接下载项目 ZIP](https://github.com/gestDkk/eurosat-landcover-lab/archive/refs/heads/main.zip)，或在仓库点 **Code → Download ZIP**。完整解压到可写目录，例如 `D:\landcover`。课程包也可以按相同步骤运行。
+3. 双击与 README 同目录的 **`demo.cmd`**。首次需要联网安装依赖，PyTorch 较大，请等到出现两个本机地址。网页会加载获选模型并自动识别一张图，TensorBoard 可查看三次训练的曲线。以后依赖齐全时可离线使用。
+4. 点击网页上的「重新选择」，选 `dataset/demo/River_525.jpg`，再点「开始识别」。本次记录的前三名中，河流排第一，约 99.40%。看板勾选三个实验，在 Scalars 中展开 Loss 和 Accuracy。
+5. 演示时保留命令窗口。结束时回到窗口按回车，关闭本次启动的两个服务。
 
-Windows 电脑安装 64 位 Python 3.11。可在文件夹内先双击 `setup.cmd` 安装依赖，成功后双击 `web.cmd` 或 `logs.cmd`。也可在项目目录打开 **命令提示符 cmd**，逐行执行下列命令。Windows PowerShell 请把激活行换成 `.\.venv\Scripts\Activate.ps1`，或直接使用 `.\.venv\Scripts\python.exe` 代替 python。
+默认网页为 [本机 5000](http://127.0.0.1:5000/)，看板为 [本机 6006](http://127.0.0.1:6006/#scalars)。端口被占用时脚本会改用其他本机端口。若浏览器没有自动打开，请访问命令窗口打印的实际地址。也可执行 `demo.cmd --no-browser` 仅打印地址。
+
+**下载内容**包括 `models/best_model.pth` 和各组权重、`runs/` 下三组原始事件日志、`results/` 下实测结果、`dataset/tiles.zip` 内 4,836 张图片、划分清单、12 张样例和 36 张演示图。保留 tiles.zip 原样即可。无需下载原始数据、安装显卡驱动或执行训练脚本。Word 报告与 MP4 另随课程包提交。
+
+## 手动安装（已运行 demo.cmd 可跳过）
+
+可单独双击 `setup.cmd` 安装和校验，完成后双击 `web.cmd` 或 `logs.cmd`。也可在项目目录打开 **命令提示符 cmd**，逐行执行下列命令。Windows PowerShell 请把激活行换成 `.\.venv\Scripts\Activate.ps1`，或直接使用 `.\.venv\Scripts\python.exe` 代替 python。
 
 ```bat
 python -m venv .venv
@@ -22,17 +31,18 @@ python src/prepare_data.py
 
 ## 复现与检查
 
-从仓库首次运行时用第一行训练。压缩包已有结果，跳过第一行。命令在项目根目录执行。
+以下命令直接使用现成权重。请在项目根目录激活环境后执行。评估和测速会更新 results/ 中的对应文件。
 
 ```bat
-python src/train.py
 python src/evaluate.py
 python src/predict.py dataset/demo/River_525.jpg
 python src/benchmark.py
 python tests/test_system.py
 ```
 
-默认输出 `models/`、`runs/`、`results/`。脚本拒绝覆盖已有训练。压缩包里如需重跑，指定新目录。下面用的是独立副本，第二次请换一个目录名。
+### 可选的重新训练
+
+训练脚本拒绝覆盖已有训练。指定新目录即可保留原始模型和日志。第二次请换一个目录名。
 
 ```bat
 python src/train.py --output replay01
@@ -43,7 +53,7 @@ tensorboard --logdir replay01/runs --host 127.0.0.1 --port 6007
 
 仅复核训练流程可运行 `python src/train.py --experiment E2_fast --epochs 1 --output replay_short`。短训练不替代三次正式实验。种子 2027，CPU 四线程，批量 64，16 轮，交叉熵、AdamW 和余弦退火。硬件和库版本不同可能造成数值差异。
 
-## 看曲线和网页
+## 分别手动启动看板和网页（可选）
 
 开两个 cmd 窗口，分别进项目目录并激活环境。第一个运行
 
@@ -67,7 +77,7 @@ python src/app.py
 
 ## 数据如何准备
 
-作者在 [Zenodo 7711810](https://zenodo.org/records/7711810) 发布 RGB 原包。若自动下载失败，可手动将 [EuroSAT_RGB.zip](https://zenodo.org/records/7711810/files/EuroSAT_RGB.zip?download=1) 放在项目根目录，执行 `python src/prepare_data.py --rebuild`。详见 [来源和筛查方法](dataset/SOURCE.md) 及 [原始许可](dataset/EuroSAT-LICENSE.txt)。Contains modified Copernicus Sentinel data (EuroSAT RGB).
+日常演示、测试和训练均可直接读取仓库内子集。若需要从上游原包重新抽样，请执行 `python src/prepare_data.py --rebuild`。作者在 [Zenodo 7711810](https://zenodo.org/records/7711810) 发布 RGB 原包。若自动下载失败，可手动将 [EuroSAT_RGB.zip](https://zenodo.org/records/7711810/files/EuroSAT_RGB.zip?download=1) 放在项目根目录，执行 `python src/prepare_data.py --rebuild`。详见 [来源和筛查方法](dataset/SOURCE.md) 及 [原始许可](dataset/EuroSAT-LICENSE.txt)。Contains modified Copernicus Sentinel data (EuroSAT RGB).
 
 - 原始影像以目录名为标签。固定种子分层抽样，检查格式、尺寸和 RGB 模式，按解码像素去重。64 位差异哈希的距离不超过 2，且缩略图的平均绝对像素差不超过 3 时，排除后遇到的近似图。合格后保留每类 806 张，训练 560、验证 120、测试 120、演示 6。完整划分在 `dataset/dataset_manifest.csv`。
 - `dataset/tiles.zip` 保留选中原件，不用二次解压。`samples/` 是 12 张样例的副本，`demo/` 是 36 张独立演示图的副本。目录副本不额外计数。`audit.json` 保存抽样和校验信息。
@@ -88,14 +98,14 @@ python src/app.py
 | 现象 | 处理办法 |
 |---|---|
 | 提示没有模块，或 TensorBoard 缺少 pkg_resources | 确认当前环境为 .venv，按 requirements.txt 安装固定版本，包含 setuptools 75.8.0。 |
-| 找不到权重 | 先解压完整提交包，或在源码仓库运行数据准备与训练。 |
+| 找不到权重 | 重新下载并完整解压 ZIP，检查 models/best_model.pth 是否存在。 |
 | 没有曲线 | 在项目根目录启动，核对 runs 路径，选择 Scalars 并展开对应图表。 |
-| 端口被占用 | 网页加 --port 5001，看板改为 --port 6007，访问相应地址。 |
+| 端口被占用 | demo.cmd 会自动换端口。手动启动时可分别指定 --port 5001 和 --port 6007。 |
 | 图片判错 | 检查是否为卫星图、主体是否明显，查看前三名。River_1333.jpg 是供讨论的真实错例。 |
 
 ## 可选容器运行
 
-已生成模型后可在根目录执行以下命令。本次验证以 Windows 本地 CPU 为准，未验证 Docker 守护进程。
+使用仓库中的模型，在根目录执行以下命令。本次验证以 Windows 本地 CPU 为准，未验证 Docker 守护进程。
 
 ```bat
 docker build -t landcover-lab:v1 .

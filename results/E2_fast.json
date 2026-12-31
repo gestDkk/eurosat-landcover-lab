@@ -1,0 +1,170 @@
+{
+  "config": {
+    "experiment": "E2_fast",
+    "seed": 2027,
+    "epochs": 16,
+    "batch": 64,
+    "lr": 0.003,
+    "flip": false,
+    "classes": [
+      "AnnualCrop",
+      "Forest",
+      "Industrial",
+      "Residential",
+      "River",
+      "SeaLake"
+    ],
+    "size": 64,
+    "mean": [
+      0.35,
+      0.38,
+      0.4
+    ],
+    "std": [
+      0.2,
+      0.2,
+      0.2
+    ],
+    "model": "TerraCNN",
+    "params": 79766,
+    "manifest_sha256": "93fb9b376daee0f96cde1940b9af1d56148e967b85fa409aa64823b6b3f3e64d"
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "Loss/train": 0.6987593965870994,
+      "Loss/val": 0.518839736117257,
+      "Accuracy/train": 0.7645833333333333,
+      "Accuracy/val": 0.8041666666666667,
+      "LearningRate": 0.003
+    },
+    {
+      "epoch": 2,
+      "Loss/train": 0.37668264508247373,
+      "Loss/val": 0.2743177824550205,
+      "Accuracy/train": 0.8675595238095238,
+      "Accuracy/val": 0.9055555555555556,
+      "LearningRate": 0.0029712739942028294
+    },
+    {
+      "epoch": 3,
+      "Loss/train": 0.33325390361604235,
+      "Loss/val": 0.39979098290205,
+      "Accuracy/train": 0.8761904761904762,
+      "Accuracy/val": 0.8486111111111111,
+      "LearningRate": 0.0028861999011043737
+    },
+    {
+      "epoch": 4,
+      "Loss/train": 0.31402411659558616,
+      "Loss/val": 0.4970238321357303,
+      "Accuracy/train": 0.8901785714285714,
+      "Accuracy/val": 0.8138888888888889,
+      "LearningRate": 0.0027480470703923053
+    },
+    {
+      "epoch": 5,
+      "Loss/train": 0.26849035308474584,
+      "Loss/val": 0.6069995644191901,
+      "Accuracy/train": 0.8970238095238096,
+      "Accuracy/val": 0.8,
+      "LearningRate": 0.0025621246378738885
+    },
+    {
+      "epoch": 6,
+      "Loss/train": 0.23949237153643654,
+      "Loss/val": 0.23015309638447232,
+      "Accuracy/train": 0.9107142857142857,
+      "Accuracy/val": 0.9013888888888889,
+      "LearningRate": 0.0023355774983643053
+    },
+    {
+      "epoch": 7,
+      "Loss/train": 0.19700517441545215,
+      "Loss/val": 0.21622932487063937,
+      "Accuracy/train": 0.9306547619047619,
+      "Accuracy/val": 0.9166666666666666,
+      "LearningRate": 0.0020771117313858095
+    },
+    {
+      "epoch": 8,
+      "Loss/train": 0.1801637215273721,
+      "Loss/val": 0.1891066852543089,
+      "Accuracy/train": 0.9392857142857143,
+      "Accuracy/val": 0.9263888888888889,
+      "LearningRate": 0.0017966600314141123
+    },
+    {
+      "epoch": 9,
+      "Loss/train": 0.1758638030006772,
+      "Loss/val": 0.19889886809719934,
+      "Accuracy/train": 0.9288690476190476,
+      "Accuracy/val": 0.9222222222222223,
+      "LearningRate": 0.0015050000000000003
+    },
+    {
+      "epoch": 10,
+      "Loss/train": 0.15610470388616834,
+      "Loss/val": 0.14417168349027634,
+      "Accuracy/train": 0.944047619047619,
+      "Accuracy/val": 0.9472222222222222,
+      "LearningRate": 0.0012133399685858885
+    },
+    {
+      "epoch": 11,
+      "Loss/train": 0.11902213522366115,
+      "Loss/val": 0.11582192654410998,
+      "Accuracy/train": 0.9592261904761905,
+      "Accuracy/val": 0.9555555555555556,
+      "LearningRate": 0.000932888268614191
+    },
+    {
+      "epoch": 12,
+      "Loss/train": 0.11206302121281624,
+      "Loss/val": 0.11770324640803867,
+      "Accuracy/train": 0.9607142857142857,
+      "Accuracy/val": 0.9486111111111111,
+      "LearningRate": 0.0006744225016356952
+    },
+    {
+      "epoch": 13,
+      "Loss/train": 0.11060319989919662,
+      "Loss/val": 0.09683294544617335,
+      "Accuracy/train": 0.9601190476190476,
+      "Accuracy/val": 0.9708333333333333,
+      "LearningRate": 0.00044787536212611157
+    },
+    {
+      "epoch": 14,
+      "Loss/train": 0.09201127920477163,
+      "Loss/val": 0.10099064517352316,
+      "Accuracy/train": 0.9726190476190476,
+      "Accuracy/val": 0.9652777777777778,
+      "LearningRate": 0.0002619529296076947
+    },
+    {
+      "epoch": 15,
+      "Loss/train": 0.08746338227675074,
+      "Loss/val": 0.09128387504153782,
+      "Accuracy/train": 0.9708333333333333,
+      "Accuracy/val": 0.9694444444444444,
+      "LearningRate": 0.00012380009889562633
+    },
+    {
+      "epoch": 16,
+      "Loss/train": 0.08179669871571518,
+      "Loss/val": 0.09533363663487965,
+      "Accuracy/train": 0.9720238095238095,
+      "Accuracy/val": 0.9708333333333333,
+      "LearningRate": 3.872600579717051e-05
+    }
+  ],
+  "best": {
+    "epoch": 16,
+    "Loss/train": 0.08179669871571518,
+    "Loss/val": 0.09533363663487965,
+    "Accuracy/train": 0.9720238095238095,
+    "Accuracy/val": 0.9708333333333333,
+    "LearningRate": 3.872600579717051e-05
+  }
+}

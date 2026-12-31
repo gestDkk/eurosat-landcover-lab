@@ -1,0 +1,6 @@
+平台：GitHub
+项目地址：https://github.com/gestDkk/eurosat-landcover-lab
+仓库可见性：公开
+分支：main
+下载地址：https://github.com/gestDkk/eurosat-landcover-lab/archive/refs/heads/main.zip
+说明：仓库含完整源码、模型权重、三组 TensorBoard 原始日志、实验结果和 EuroSAT 六类图像子集。请完整解压，在装有 64 位 Python 3.11 的 Windows 电脑上双击 demo.cmd。首次联网安装依赖，无需重新训练。Word 报告和演示视频随课程压缩包提交。

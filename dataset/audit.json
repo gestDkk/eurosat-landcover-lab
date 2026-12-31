@@ -1,0 +1,27 @@
+{
+  "url": "https://zenodo.org/records/7711810/files/EuroSAT_RGB.zip?download=1",
+  "sha256": "b4f5b234ecb7d7ff9c6cddb046543b4717c53fd6e9815be6c0e80cc614f51b90",
+  "total_images": 27000,
+  "eligible": {
+    "AnnualCrop": 3000,
+    "Forest": 3000,
+    "Industrial": 2500,
+    "Residential": 3000,
+    "River": 2500,
+    "SeaLake": 3000
+  },
+  "seed": 2027,
+  "accepted": 4836,
+  "excluded": {
+    "invalid": 0,
+    "exact": 0,
+    "near": 145
+  },
+  "per_class": {
+    "train": 560,
+    "val": 120,
+    "test": 120,
+    "demo": 6
+  },
+  "manifest_sha256": "93fb9b376daee0f96cde1940b9af1d56148e967b85fa409aa64823b6b3f3e64d"
+}

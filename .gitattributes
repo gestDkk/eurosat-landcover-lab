@@ -1,0 +1,6 @@
+*.cmd -text
+*.csv -text
+*.pth binary
+*.jpg binary
+*.zip binary
+runs/** binary
