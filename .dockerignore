@@ -1,0 +1,14 @@
+*
+!requirements.txt
+!src/
+!frontend/
+!models/
+models/*
+!models/best_model.pth
+!dataset/
+dataset/*
+!dataset/demo/
+!dataset/demo/*.jpg
+!dataset/EuroSAT-LICENSE.txt
+!dataset/SOURCE.md
+**/__pycache__/
